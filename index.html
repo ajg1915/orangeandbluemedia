@@ -7,7 +7,12 @@
 <meta name="description" content="Orange and Blue Media is the New York sports media company behind MetsXMFanZone. Sponsorships, partnerships, advertising and press.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="O&amp;B Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Orange and Blue Media">
 <meta property="og:description" content="The business behind MetsXMFanZone. Sponsorships, partnerships, advertising and press.">
 <meta property="og:image" content="https://ajg1915.github.io/orangeandbluemedia/assets/obm-logo.webp">
@@ -38,6 +43,7 @@
       <a href="#brands">Our brands</a>
       <a href="#partner">Partnerships</a>
       <a href="#kit">Media</a>
+      <button type="button" class="install-link" hidden>Install app</button>
       <a href="#contact" class="btn btn-accent">Work with us</a>
     </nav>
   </div>
@@ -252,6 +258,26 @@ nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMe
     }).join('') || grid.innerHTML;
   } catch (e) { /* keep the saved articles */ }
 })();
+
+// App install (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let installEvent = null;
+const installBtn = document.querySelector('.install-link');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installEvent = e;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', async () => {
+  if (!installEvent) return;
+  installEvent.prompt();
+  await installEvent.userChoice;
+  installEvent = null;
+  installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
 
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');

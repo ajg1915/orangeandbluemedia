@@ -218,3 +218,14 @@ h2 { font-size: 36px; line-height: 1.15; }
   .desk-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-right: -20px; padding-right: 20px; }
   .story { scroll-snap-align: start; }
 }
+
+/* Install app link (shows only when the browser allows installing) */
+.install-link { background: transparent; border: 1px solid var(--blue); color: var(--blue-soft); border-radius: 8px; min-height: 40px; padding: 8px 14px; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+.install-link:hover { background: rgba(47,107,255,.15); color: var(--white); }
+.install-link[hidden] { display: none; }
+@media (max-width: 760px) {
+  .install-link { margin-top: 16px; min-height: 48px; font-size: 16px; }
+}
+@media (display-mode: standalone) {
+  .topbar { padding-top: env(safe-area-inset-top); }
+}
