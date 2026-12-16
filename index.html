@@ -81,9 +81,22 @@
     <div class="section-head">
       <p class="kicker">Our brands</p>
       <h2>MetsXMFanZone</h2>
+      <p class="body">The ultimate destination where the fans go. Live games, highlights and podcasts, built by fans, for fans.</p>
     </div>
     <div class="brand-card">
-      <p class="brand-desc">Live streams, the MetsXMFanZone Podcast and daily articles, built by fans for fans.</p>
+      <div class="brand-top">
+        <img class="mxf-logo" src="https://metsxmfanzone.com/assets/metsxmfanzone-logo-IcaZkWYM.png" alt="MetsXMFanZone logo" width="72" height="72" loading="lazy" onerror="this.remove()">
+        <div>
+          <p class="brand-quote">“We bleed orange and blue.”</p>
+          <p class="brand-desc">Run by lifelong fans. We celebrate the wins, sweat the losses and talk every game with our community, live.</p>
+        </div>
+      </div>
+      <div class="offer-grid">
+        <a class="offer" href="https://metsxmfanzone.com/podcast"><span class="offer-k">MetsXMFanZone Radio</span><span class="offer-v">Weekdays 6:30–8:30 AM ET and the 5:30 PM Afternoon Hour</span></a>
+        <a class="offer" href="https://metsxmfanzone.com/spring-training-live"><span class="offer-k">Live streams</span><span class="offer-v">Games, Spring Training and MetsXMFanZone shows</span></a>
+        <a class="offer" href="https://metsxmfanzone.com/blog"><span class="offer-k">Our Desk</span><span class="offer-v">Daily original articles and the Offseason Tracker</span></a>
+        <a class="offer" href="https://metsxmfanzone.com"><span class="offer-k">Apps and plans</span><span class="offer-v">TV, Android and iPhone. Plans from $3.99 a week</span></a>
+      </div>
       <div class="socials">
         <a href="https://metsxmfanzone.com" class="chip chip-site">metsxmfanzone.com</a>
         <a href="https://www.tiktok.com/@metsxmfanzone" class="chip" rel="noopener">TikTok</a>
@@ -93,6 +106,30 @@
         <a href="https://www.facebook.com/metsxmfanzoneofficial" class="chip" rel="noopener">Facebook</a>
       </div>
       <a href="https://metsxmfanzone.com" class="btn btn-accent btn-block-sm">Visit MetsXMFanZone</a>
+    </div>
+
+    <div class="desk">
+      <div class="row-between">
+        <h3 class="desk-title">Latest from Our Desk</h3>
+        <a href="https://metsxmfanzone.com/blog" class="desk-all">All articles</a>
+      </div>
+      <div class="desk-grid" id="desk-grid">
+        <a class="story" href="https://metsxmfanzone.com/blog/the-mets-reportedly-had-raisel-iglesias-as-plan-b-and-he-is-still-out-there">
+          <img src="https://media.metsxmfanzone.com/blog-images/1797417053076_1000045499.jpg" alt="" loading="lazy" width="400" height="225">
+          <span class="story-tag">MetsXMFanZone News</span>
+          <span class="story-title">The Mets Reportedly Had Raisel Iglesias as Plan B, and He Is Still Out There</span>
+        </a>
+        <a class="story" href="https://metsxmfanzone.com/blog/skubals-40-million-check-is-coming-march-1-lockout-or-not-and-the-cap-fight-just-got-personal">
+          <img src="https://media.metsxmfanzone.com/blog-images/1797331605138_1000045483.jpg" alt="" loading="lazy" width="400" height="225">
+          <span class="story-tag">Mets News</span>
+          <span class="story-title">Skubal's $40 Million Check Is Coming March 1, Lockout or Not</span>
+        </a>
+        <a class="story" href="https://metsxmfanzone.com/blog/a-record-luxury-tax-year-hands-the-mets-a-big-bill-and-no-october-to-show-for-it">
+          <img src="https://media.metsxmfanzone.com/blog-images/1797250922128_nine-mlb-teams-combine-record-5029m-luxury-tax.jpg" alt="" loading="lazy" width="400" height="225">
+          <span class="story-tag">MetsXMFanZone News</span>
+          <span class="story-title">A Record Luxury Tax Year Hands the Mets a Big Bill</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -104,7 +141,7 @@
     <p class="body">Live and on demand, across the site, the podcast and social.</p>
   </div>
   <div class="grid-4">
-    <div class="card"><span class="num-badge">1</span><h3>Show sponsorship</h3><p>Your logo on the live ticker and reads on the podcast.</p></div>
+    <div class="card"><span class="num-badge">1</span><h3>Show sponsorship</h3><p>Your logo on the live ticker and reads on MetsXMFanZone Radio, every weekday morning and afternoon.</p></div>
     <div class="card"><span class="num-badge">2</span><h3>Site and newsletter</h3><p>Placements on the site and in the weekly newsletter.</p></div>
     <div class="card"><span class="num-badge">3</span><h3>Social content</h3><p>Sponsored short videos on TikTok, Instagram, YouTube and X.</p></div>
     <div class="card"><span class="num-badge">4</span><h3>Merch and giveaways</h3><p>Co-branded gear and fan sweepstakes.</p></div>
@@ -195,6 +232,26 @@ const setMenu = (open) => {
 };
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+(async () => {
+  try {
+    const res = await fetch('https://metsxmfanzone.com/blog/rss', { cache: 'no-store' });
+    if (!res.ok) return;
+    const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+    const items = [...xml.querySelectorAll('item')].slice(0, 3);
+    if (items.length < 3) return;
+    const grid = document.getElementById('desk-grid');
+    const esc = (t) => (t || '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    grid.innerHTML = items.map((it) => {
+      const get = (sel) => it.querySelector(sel)?.textContent?.trim() || '';
+      const img = it.querySelector('enclosure')?.getAttribute('url') || it.getElementsByTagName('media:content')[0]?.getAttribute('url') || '';
+      const link = get('link');
+      if (!/^https:\/\/metsxmfanzone\.com\//.test(link)) return '';
+      const safeImg = /^https:\/\/[a-z0-9.-]*metsxmfanzone\.com\//.test(img) ? img : '';
+      return `<a class="story" href="${esc(link)}">${safeImg ? `<img src="${esc(safeImg)}" alt="" loading="lazy" width="400" height="225">` : ''}<span class="story-tag">${esc(get('category') || 'MetsXMFanZone News')}</span><span class="story-title">${esc(get('title'))}</span></a>`;
+    }).join('') || grid.innerHTML;
+  } catch (e) { /* keep the saved articles */ }
+})();
 
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
