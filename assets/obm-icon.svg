@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 520 440" width="520" height="440">
+<defs>
+ <linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="#E8590C"/></linearGradient>
+ <linearGradient id="gb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+ <clipPath id="under"><rect x="240" y="236" width="120" height="110"/></clipPath>
+</defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M510,20 L510,420 L210,220 Z" stroke="url(#gb)" stroke-width="38"/>
+ <path d="M90,20 L90,420 L390,220 Z" stroke="url(#go)" stroke-width="38"/>
+ <path d="M510,20 L510,420 L210,220 Z" stroke="url(#gb)" stroke-width="38" clip-path="url(#under)"/>
+ <g stroke="url(#go)" stroke-width="13"><path d="M185.0,276.1 A128,128 0 0 1 185.0,163.9"/><path d="M162.5,287.1 A153,153 0 0 1 162.5,152.9"/><path d="M140.0,298.0 A178,178 0 0 1 140.0,142.0"/></g>
+ <g stroke="url(#gb)" stroke-width="13"><path d="M415.0,163.9 A128,128 0 0 1 415.0,276.1"/><path d="M437.5,152.9 A153,153 0 0 1 437.5,287.1"/><path d="M460.0,142.0 A178,178 0 0 1 460.0,298.0"/></g>
+</g>
+<path d="M288,203 L288,237 L316,220 Z" fill="#F47A1F" stroke="#F47A1F" stroke-width="7" stroke-linejoin="round"/>
+</svg>
