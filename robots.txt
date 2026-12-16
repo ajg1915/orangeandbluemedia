@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajg1915.github.io/orangeandbluemedia/sitemap.xml

@@ -1,5 +1,5 @@
 // Orange and Blue Media service worker: works offline, always shows the newest page when online.
-const CACHE = 'obm-v2';
+const CACHE = 'obm-v3';
 const CORE = [
   './',
   './index.html',

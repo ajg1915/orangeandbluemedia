@@ -229,3 +229,8 @@ h2 { font-size: 36px; line-height: 1.15; }
 @media (display-mode: standalone) {
   .topbar { padding-top: env(safe-area-inset-top); }
 }
+
+/* SEO helpers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.h-link { color: inherit; text-decoration: none; }
+.h-link:hover { color: var(--blue); }
